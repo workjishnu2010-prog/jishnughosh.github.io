@@ -63,7 +63,6 @@
       font-family: "Space Mono", ui-monospace, monospace;
     }
 
-    /* Floating Navigation Pill */
     nav {
       position: fixed;
       top: 16px;
@@ -101,7 +100,6 @@
       opacity: 0.6;
     }
 
-    /* Hero Section */
     header.hero {
       position: relative;
       min-height: 100svh;
@@ -157,7 +155,6 @@
       transform: scale(0.96);
     }
 
-    /* Floating Corner Objects */
     .floater {
       position: absolute;
       z-index: 1;
@@ -183,7 +180,6 @@
       to   { transform: translateY(-16px) rotate(1.5deg); }
     }
 
-    /* Shared Section Layout */
     section, footer {
       max-width: 1080px;
       margin: 0 auto;
@@ -207,7 +203,29 @@
       align-items: start;
     }
 
-    /* About Section */
+    .medals-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 28px;
+      margin-top: 28px;
+    }
+
+    .medal-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .medal-badge img {
+      width: 110px;
+      height: auto;
+      filter: drop-shadow(0 12px 18px rgba(11, 22, 54, 0.16));
+    }
+
     .about-lead {
       font-size: clamp(1.25rem, 2.8vw, 2rem);
       line-height: 1.5;
@@ -230,7 +248,6 @@
       font-size: 2rem;
     }
 
-    /* Karate / Medals Section */
     .photo-card {
       background: rgba(255, 255, 255, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.6);
@@ -265,7 +282,6 @@
       filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.15));
     }
 
-    /* School Bars */
     .school-bars {
       display: flex;
       align-items: flex-end;
@@ -297,7 +313,6 @@
       border-top-color: var(--border-light);
     }
 
-    /* Tabla Section */
     .center {
       text-align: center;
     }
@@ -306,7 +321,6 @@
       color: var(--glow);
     }
 
-    /* Skills Pills */
     .skills-grid {
       list-style: none;
       display: grid;
@@ -334,7 +348,6 @@
       flex-shrink: 0;
     }
 
-    /* Footer */
     footer {
       min-height: 85svh;
       display: flex;
@@ -374,7 +387,6 @@
 </head>
 <body>
 
-  <!-- Floating Navigation -->
   <nav aria-label="Sections">
     <ul>
       <li><a href="#about">About</a></li>
@@ -385,7 +397,6 @@
     </ul>
   </nav>
 
-  <!-- Hero Section -->
   <header class="hero">
     <div class="floater f-science" aria-hidden="true">
       <img src="science_orbit.webp" alt="" />
@@ -406,7 +417,6 @@
   </header>
 
   <main>
-    <!-- About Section -->
     <section id="about">
       <h2 class="display section-title">About me</h2>
       <p class="about-lead">
@@ -431,7 +441,6 @@
       </div>
     </section>
 
-    <!-- Karate / Medals Section -->
     <section id="karate">
       <h2 class="display section-title">Karate &amp; Medals</h2>
       <div class="belt-banner">
@@ -441,6 +450,22 @@
           discipline, and sportsmanship.
         </p>
       </div>
+
+      <div class="medals-row">
+        <div class="medal-badge">
+          <img src="gold_medal.webp" alt="Gold medal" />
+          <span>Gold</span>
+        </div>
+        <div class="medal-badge">
+          <img src="silver_medal.webp" alt="Silver medal" />
+          <span>Silver</span>
+        </div>
+        <div class="medal-badge">
+          <img src="bronze_medal.webp" alt="Bronze medal" />
+          <span>Bronze</span>
+        </div>
+      </div>
+
       <div class="grid-2">
         <figure class="photo-card">
           <img src="karate_certificate.webp" alt="Jishnu holding a karate medal and certificate" />
@@ -449,7 +474,6 @@
       </div>
     </section>
 
-    <!-- School Section -->
     <section id="school">
       <h2 class="display section-title">School Journey</h2>
       <p>
@@ -495,7 +519,6 @@
       </div>
     </section>
 
-    <!-- Tabla Section -->
     <section id="tabla" class="dark-text">
       <div class="center">
         <h2 class="display section-title">Tabla</h2>
@@ -526,63 +549,4 @@
             at the Nandekeshwar Cultural Society centre in Pune.
           </p>
           <p style="margin-top: 16px;">
-            <a href="https://abgmvm.org/" target="_blank" rel="noreferrer" style="color: var(--glow);">
-              Visit the institution ↗
-            </a>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills & Interests -->
-    <section class="dark-text">
-      <h2 class="display section-title">Skills</h2>
-      <ul class="skills-grid">
-        <li><span class="star-dot"></span><span>Leadership &amp; Teamwork</span></li>
-        <li><span class="star-dot"></span><span>Competitive Karate</span></li>
-        <li><span class="star-dot"></span><span>Tabla (Classical Percussion)</span></li>
-        <li><span class="star-dot"></span><span>Discipline &amp; Perseverance</span></li>
-      </ul>
-
-      <h2 class="display section-title" style="margin-top: 96px;">Hobbies &amp; interests</h2>
-      <ul style="list-style: none;">
-        <li class="list-item" style="font-size: 1.25rem;">Science &amp; Innovation</li>
-        <li class="list-item" style="font-size: 1.25rem;">Martial Arts &amp; Fitness</li>
-        <li class="list-item" style="font-size: 1.25rem;">Indian Classical Music</li>
-      </ul>
-    </section>
-  </main>
-
-  <!-- Contact Footer -->
-  <footer id="contact" class="dark-text">
-    <h2 class="display" style="font-size: clamp(4rem, 12vw, 8rem);">Say hello</h2>
-    <a id="email-link" class="display email-link" href="mailto:your-email@example.com">
-      your-email@example.com
-    </a>
-    <button type="button" class="btn-primary" id="copy-btn" style="margin-top: 28px; background: var(--glow); color: var(--navy);">
-      Copy email
-    </button>
-    <p class="declaration">
-      I hereby declare that the information provided above is true and accurate to the best of my
-      knowledge. Jishnu Jayanta Ghosh
-    </p>
-  </footer>
-
-  <script>
-    const copyBtn = document.getElementById("copy-btn");
-    const emailText = document.getElementById("email-link").textContent.trim();
-
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(emailText);
-        copyBtn.textContent = "Copied";
-        setTimeout(() => {
-          copyBtn.textContent = "Copy email";
-        }, 2000);
-      } catch {
-        window.location.href = `mailto:${emailText}`;
-      }
-    });
-  </script>
-</body>
-</html>
+            <a href="https://abgmvm.org/" target="_blank
