@@ -57,4 +57,587 @@
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
       font-weight: 500;
-      line-
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    .mono {
+      font-family: "Space Mono", ui-monospace, monospace;
+    }
+
+    /* Navigation Pill */
+    nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      border-radius: 999px;
+      background: var(--pane);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 4px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 8px 30px rgba(11, 22, 54, 0.08);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2px;
+      font-size: 0.85rem;
+    }
+
+    nav a {
+      display: flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 12px;
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.25s ease;
+    }
+
+    nav a:hover {
+      opacity: 0.6;
+    }
+
+    /* Hero */
+    header.hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 96px 20px;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(3.6rem, 11vw, 8.2rem);
+      color: var(--navy);
+    }
+
+    .hero-tagline {
+      position: relative;
+      z-index: 2;
+      margin-top: 24px;
+      font-size: clamp(0.95rem, 2vw, 1.25rem);
+      max-width: 600px;
+    }
+
+    .btn-primary {
+      position: relative;
+      z-index: 2;
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 26px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96);
+    }
+
+    /* Floating Elements */
+    .floater {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 18px 28px rgba(11, 22, 54, 0.16));
+      transform: translate3d(
+        calc(var(--mx) * var(--depth, 20) * 0.4px),
+        calc(var(--my) * var(--depth, 20) * 0.4px),
+        0
+      );
+      transition: transform 0.25s ease-out;
+    }
+
+    .floater-inner {
+      animation: floatY var(--pace, 7s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .floater img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .f-science { top: 10%; left: 4%; width: clamp(72px, 13vw, 190px); --depth: -28; --pace: 9s; }
+    .f-medal   { top: 10%; right: 4%; width: clamp(68px, 12vw, 175px); --depth: 36; --pace: 7s; --delay: 0.5s; }
+    .f-tabla   { bottom: 6%; left: 3%; width: clamp(110px, 16vw, 240px); --depth: 44; --pace: 8s; --delay: 0.9s; }
+    .f-mitts   { bottom: 7%; right: 3%; width: clamp(95px, 14vw, 215px); --depth: -38; --pace: 6.5s; --delay: 1.2s; }
+
+    @keyframes floatY {
+      from { transform: translateY(0px) rotate(-1.5deg); }
+      to   { transform: translateY(-16px) rotate(1.5deg); }
+    }
+
+    /* Sections */
+    section, footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 120px 24px;
+    }
+
+    .dark-text {
+      color: #f4f6ff;
+    }
+
+    .section-title {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      margin-bottom: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 40px;
+      margin-top: 40px;
+      align-items: start;
+    }
+
+    /* About */
+    .about-lead {
+      font-size: clamp(1.25rem, 2.8vw, 2rem);
+      line-height: 1.5;
+      max-width: 860px;
+    }
+
+    .dl-item {
+      border-top: 1px solid var(--border-dark);
+      padding-top: 16px;
+      margin-bottom: 20px;
+    }
+
+    .dl-item dt {
+      font-size: 0.85rem;
+      opacity: 0.75;
+    }
+
+    .dl-item dd {
+      margin-top: 6px;
+      font-size: 2rem;
+    }
+
+    /* Karate & Medals */
+    .belt-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 28px;
+      margin-top: 32px;
+    }
+
+    .belt-banner img {
+      width: 180px;
+      height: auto;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.15));
+    }
+
+    .medals-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 28px;
+      margin-top: 28px;
+    }
+
+    .medal-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .medal-badge img {
+      width: 110px;
+      height: auto;
+      filter: drop-shadow(0 12px 18px rgba(11, 22, 54, 0.16));
+    }
+
+    .photo-card {
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 20px;
+      padding: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .photo-card figcaption {
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    /* School Bars */
+    .school-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 220px;
+      margin-top: 48px;
+    }
+
+    .school-bar {
+      flex: 1;
+      border-radius: 999px 999px 0 0;
+      background: linear-gradient(to top, rgba(11, 22, 54, 0.08), rgba(11, 22, 54, 0.85));
+    }
+
+    .bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-top: 12px;
+      font-weight: 500;
+    }
+
+    .list-item {
+      border-top: 1px solid var(--border-dark);
+      padding: 18px 0;
+    }
+
+    .dark-text .list-item {
+      border-top-color: var(--border-light);
+    }
+
+    /* Tabla & Skills */
+    .center {
+      text-align: center;
+    }
+
+    .glow-text {
+      color: var(--glow);
+    }
+
+    .skills-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 36px;
+    }
+
+    .skills-grid li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .star-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--glow);
+      box-shadow: 0 0 12px var(--glow);
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer {
+      min-height: 85svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-bottom: 48px;
+    }
+
+    .email-link {
+      font-size: clamp(1.5rem, 5.5vw, 3.8rem);
+      color: var(--glow);
+      text-decoration: none;
+      margin-top: 24px;
+      transition: transform 0.25s ease;
+    }
+
+    .email-link:hover {
+      transform: scale(1.04);
+    }
+
+    .declaration {
+      margin-top: auto;
+      padding-top: 64px;
+      max-width: 560px;
+      font-size: 0.8rem;
+      opacity: 0.78;
+    }
+
+    @media (max-width: 640px) {
+      nav a { padding: 0 8px; font-size: 0.78rem; }
+      section, footer { padding: 80px 18px; }
+      .school-bars { height: 150px; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#karate">Karate</a></li>
+      <li><a href="#school">School</a></li>
+      <li><a href="#tabla">Tabla</a></li>
+      <li><a href="#contact">Email</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="hero">
+    <div class="floater f-science" aria-hidden="true">
+      <div class="floater-inner"><img src="./science_orbit.webp" alt="" /></div>
+    </div>
+    <div class="floater f-medal" aria-hidden="true">
+      <div class="floater-inner"><img src="./gold_medal.webp" alt="" /></div>
+    </div>
+    <div class="floater f-tabla" aria-hidden="true">
+      <div class="floater-inner"><img src="./tabla_pair.webp" alt="" /></div>
+    </div>
+    <div class="floater f-mitts" aria-hidden="true">
+      <div class="floater-inner"><img src="./karate_mitts.webp" alt="" /></div>
+    </div>
+
+    <h1 class="display">Jishnu<br />Jayanta Ghosh</h1>
+    <p class="hero-tagline mono">Good leader, karate athlete, responsible</p>
+    <a class="btn-primary" href="#contact">Email Jishnu</a>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2 class="display section-title">About me</h2>
+      <p class="about-lead">
+        Meet Jishnu Jayanta Ghosh from Pune: Sports Captain, karate gold medallist, and tabla player.
+      </p>
+      <div class="grid-2">
+        <p>
+          Demonstrates discipline, perseverance, and determination through competitive karate and
+          musical training. Passionate about learning new skills, taking on challenges, and
+          continuously improving.
+        </p>
+        <dl>
+          <div class="dl-item">
+            <dt>Date of birth</dt>
+            <dd class="display">22 November 2010</dd>
+          </div>
+          <div class="dl-item">
+            <dt>Place of birth</dt>
+            <dd class="display">Pune, Maharashtra</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="karate">
+      <h2 class="display section-title">Karate &amp; Medals</h2>
+      <div class="belt-banner">
+        <img src="./brown_belt.webp" alt="Karate brown belt" />
+        <p style="max-width: 540px;">
+          Dedicated karate athlete competing at the state and national championship levels with focus,
+          discipline, and sportsmanship.
+        </p>
+      </div>
+
+      <div class="medals-row">
+        <div class="medal-badge">
+          <img src="./gold_medal.webp" alt="Gold medal" />
+          <span>Gold</span>
+        </div>
+        <div class="medal-badge">
+          <img src="./silver_medal.webp" alt="Silver medal" />
+          <span>Silver</span>
+        </div>
+        <div class="medal-badge">
+          <img src="./bronze_medal.webp" alt="Bronze medal" />
+          <span>Bronze</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <figure class="photo-card">
+          <img src="./karate_certificate.webp" alt="Jishnu holding a karate medal and certificate" />
+          <figcaption>Karate Championship Gold Medal &amp; Certificate</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="school">
+      <h2 class="display section-title">School Journey</h2>
+      <p>
+        Consistently maintained strong academic performance throughout schooling, and actively
+        participated in academics, sports, and extracurricular activities.
+      </p>
+
+      <div class="school-bars" aria-hidden="true">
+        <span class="school-bar" style="height: 16%"></span>
+        <span class="school-bar" style="height: 24%"></span>
+        <span class="school-bar" style="height: 31%"></span>
+        <span class="school-bar" style="height: 39%"></span>
+        <span class="school-bar" style="height: 46%"></span>
+        <span class="school-bar" style="height: 54%"></span>
+        <span class="school-bar" style="height: 62%"></span>
+        <span class="school-bar" style="height: 69%"></span>
+        <span class="school-bar" style="height: 77%"></span>
+        <span class="school-bar" style="height: 84%"></span>
+        <span class="school-bar" style="height: 92%"></span>
+        <span class="school-bar" style="height: 100%"></span>
+      </div>
+      <div class="bar-labels">
+        <span>LKG<br />2015–16</span>
+        <span style="text-align: right;">Class 10<br />2026–27</span>
+      </div>
+
+      <div class="grid-2" style="margin-top: 64px;">
+        <div>
+          <h3 class="display" style="font-size: clamp(3rem, 6vw, 4.5rem);">Sports<br />Captain</h3>
+          <p style="margin-top: 12px; font-weight: 600;">Academic year 2026–27</p>
+          <p style="margin-top: 8px; max-width: 420px;">
+            Representing the school in a leadership capacity, with teamwork, responsibility,
+            discipline, and sportsmanship.
+          </p>
+        </div>
+        <div>
+          <h3 class="display" style="font-size: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 16px;">Olympiads</h3>
+          <div class="list-item">
+            <strong>Academic Competitions</strong>
+            <p style="font-size: 0.9rem; margin-top: 4px;">Add your Olympiad titles and awards here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tabla" class="dark-text">
+      <div class="center">
+        <h2 class="display section-title">Tabla</h2>
+        <p style="max-width: 500px; margin: 0 auto;">
+          Two years of training and practice in tabla, Indian classical music.
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-top: 56px;">
+        <figure class="photo-card" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2);">
+          <img src="./tabla_stage.webp" alt="Jishnu playing tabla on stage" />
+          <figcaption>Performing tabla on stage</figcaption>
+        </figure>
+        <figure class="photo-card" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2);">
+          <img src="./trophy_stage.webp" alt="Jishnu receiving a trophy on stage" />
+          <figcaption>Receiving an award on stage</figcaption>
+        </figure>
+      </div>
+
+      <div class="grid-2" style="margin-top: 56px;">
+        <div>
+          <p class="display glow-text" style="font-size: clamp(3.5rem, 7vw, 5rem);">Distinction</p>
+          <p style="margin-top: 8px;">Grade achieved in the 2023 examination</p>
+        </div>
+        <div>
+          <p>
+            The examination was conducted by Akhil Bharatiya Gandharva Mahavidyalaya Mandal, Mumbai,
+            at the Nandekeshwar Cultural Society centre in Pune.
+          </p>
+          <p style="margin-top: 16px;">
+            <a href="https://abgmvm.org/" target="_blank" rel="noreferrer" style="color: var(--glow);">
+              Visit the institution ↗
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-text">
+      <h2 class="display section-title">Skills</h2>
+      <ul class="skills-grid">
+        <li><span class="star-dot"></span><span>Leadership &amp; Teamwork</span></li>
+        <li><span class="star-dot"></span><span>Competitive Karate</span></li>
+        <li><span class="star-dot"></span><span>Tabla (Classical Percussion)</span></li>
+        <li><span class="star-dot"></span><span>Discipline &amp; Perseverance</span></li>
+      </ul>
+
+      <h2 class="display section-title" style="margin-top: 96px;">Hobbies &amp; interests</h2>
+      <ul style="list-style: none;">
+        <li class="list-item" style="font-size: 1.25rem;">Science &amp; Innovation</li>
+        <li class="list-item" style="font-size: 1.25rem;">Martial Arts &amp; Fitness</li>
+        <li class="list-item" style="font-size: 1.25rem;">Indian Classical Music</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer id="contact" class="dark-text">
+    <h2 class="display" style="font-size: clamp(4rem, 12vw, 8rem);">Say hello</h2>
+    <a id="email-link" class="display email-link" href="mailto:your-email@example.com">
+      your-email@example.com
+    </a>
+    <button type="button" class="btn-primary" id="copy-btn" style="margin-top: 28px; background: var(--glow); color: var(--navy);">
+      Copy email
+    </button>
+    <p class="declaration">
+      I hereby declare that the information provided above is true and accurate to the best of my
+      knowledge. Jishnu Jayanta Ghosh
+    </p>
+  </footer>
+
+  <script>
+    const hero = document.getElementById("hero");
+    if (hero) {
+      hero.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse") return;
+        const mx = (event.clientX / window.innerWidth - 0.5).toFixed(3);
+        const my = (event.clientY / window.innerHeight - 0.5).toFixed(3);
+        hero.style.setProperty("--mx", mx);
+        hero.style.setProperty("--my", my);
+      });
+    }
+
+    const copyBtn = document.getElementById("copy-btn");
+    const emailLink = document.getElementById("email-link");
+    if (copyBtn && emailLink) {
+      const emailText = emailLink.textContent.trim();
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(emailText);
+          copyBtn.textContent = "Copied";
+          window.setTimeout(() => {
+            copyBtn.textContent = "Copy email";
+          }, 2000);
+        } catch {
+          window.location.href = `mailto:${emailText}`;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
