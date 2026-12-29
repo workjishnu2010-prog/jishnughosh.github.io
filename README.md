@@ -1,1 +1,1 @@
-# jishnughosh.github.io
+# jishnughosh.com
